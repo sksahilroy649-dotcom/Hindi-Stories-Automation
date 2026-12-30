@@ -12,6 +12,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          mkdir -p output
+
           response=$(curl -sS --fail-with-body \
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent" \
             -H "Content-Type: application/json" \
@@ -24,4 +26,13 @@ jobs:
               }]
             }')
 
-          echo "$response" | jq -r '.candidates[0].content.parts[]?.text'
+          story=$(echo "$response" | jq -r '.candidates[0].content.parts[]?.text')
+          test -n "$story"
+          printf '%s\n' "$story" > output/story.txt
+          cat output/story.txt
+
+      - name: Save Story File
+        uses: actions/upload-artifact@v4
+        with:
+          name: hindi-story
+          path: output/story.txt
