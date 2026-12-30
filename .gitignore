@@ -1,0 +1,6 @@
+client_secret.json
+token.json
+
+# Private Google credentials
+token.json
+client_secret.json
