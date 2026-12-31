@@ -161,7 +161,7 @@ request = youtube.videos().insert(
             "tags": ["Hindi story", "Calendar history", "New Year"]
         },
         "status": {
-            "privacyStatus": "private",
+            "privacyStatus": "public",
             "selfDeclaredMadeForKids": False
         }
     },
@@ -171,6 +171,6 @@ request = youtube.videos().insert(
 )
 
 result = request.execute()
-print("PRIVATE VIDEO UPLOADED:", result.get("id"))
+print("PUBLIC VIDEO UPLOADED:", result.get("id"))
 
 STATE.write_text(str(part + 1) + "\n", encoding="utf-8")
