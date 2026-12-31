@@ -4,3 +4,11 @@ token.json
 # Private Google credentials
 token.json
 client_secret.json
+
+# Private credentials - never upload
+token.json
+token*.json
+client_secret*.json
+youtube_token.txt
+*.pem
+*.key
